@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Replace scrolling section links with in-page tabs and check all shortcuts
+- [x] Give the page a more polished, lively visual style (blue-and-gold treatment)
+
 - [x] Kwela Mobility Tokens investor page (sections 4.0–4.15, phone action bar, offer stages)
 - [x] "Section 13" for key risks
 - [x] Calculator tests pass; checked at 360px and desktop

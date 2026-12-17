@@ -86,25 +86,25 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1.000 0.000 89.9);
+  --background: oklch(1 0 89.9);
   --foreground: oklch(0.257 0.043 269.8);
-  --card: oklch(1.000 0.000 89.9);
+  --card: oklch(1 0 89.9);
   --card-foreground: oklch(0.257 0.043 269.8);
-  --popover: oklch(1.000 0.000 89.9);
+  --popover: oklch(1 0 89.9);
   --popover-foreground: oklch(0.257 0.043 269.8);
   --primary: oklch(0.374 0.154 273.4);
-  --primary-foreground: oklch(1.000 0.000 89.9);
+  --primary-foreground: oklch(1 0 89.9);
   --secondary: oklch(0.962 0.011 274.9);
   --secondary-foreground: oklch(0.374 0.154 273.4);
   --muted: oklch(0.962 0.011 274.9);
   --muted-foreground: oklch(0.496 0.038 273.5);
   --accent: oklch(0.807 0.166 81.8);
-  --accent-foreground: oklch(0.289 0.080 258.9);
+  --accent-foreground: oklch(0.289 0.08 258.9);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.911 0.018 272.3);
   --input: oklch(0.853 0.026 273.5);
-  --ring: oklch(0.557 0.140 247.1);
+  --ring: oklch(0.557 0.14 247.1);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -118,8 +118,8 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
-  --kwela-navy: oklch(0.289 0.080 258.9);
-  --kwela-blue: oklch(0.557 0.140 247.1);
+  --kwela-navy: oklch(0.289 0.08 258.9);
+  --kwela-blue: oklch(0.557 0.14 247.1);
   --kwela-sky: oklch(0.638 0.149 243.6);
   --gold: oklch(0.807 0.166 81.8);
   --tint: oklch(0.962 0.011 274.9);
@@ -178,7 +178,8 @@
 
 @font-face {
   font-family: "Integral CF";
-  src: url("/__l5e/assets-v1/92164dc6-ae9d-4efc-a322-171964faf04a/IntegralCF-DemiBold.woff") format("woff");
+  src: url("/__l5e/assets-v1/92164dc6-ae9d-4efc-a322-171964faf04a/IntegralCF-DemiBold.woff")
+    format("woff");
   font-weight: 600;
   font-display: swap;
 }
@@ -223,5 +224,69 @@ body {
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Quest's blue-and-gold visual treatment for the compact investor workspace. */
+.investor-intro {
+  background:
+    radial-gradient(
+      ellipse at 95% 20%,
+      color-mix(in oklch, var(--kwela-sky) 13%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(135deg, var(--background), var(--tint));
+}
+
+.investor-tab-shell {
+  background: linear-gradient(120deg, var(--quest-blue), var(--kwela-navy));
+  border-bottom: 3px solid var(--gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.investor-panel {
+  scrollbar-color: var(--kwela-blue) var(--tint);
+  scrollbar-width: thin;
+  background: var(--background);
+}
+
+.investor-panel section > div > div > header::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 24px;
+  border-radius: 4px;
+  background: var(--gold);
+}
+
+.company-card {
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid var(--kwela-blue);
+  background: linear-gradient(150deg, var(--background), var(--tint));
+  box-shadow: var(--shadow-soft);
+}
+
+.company-card::after {
+  content: "";
+  position: absolute;
+  top: -65px;
+  right: -65px;
+  width: 160px;
+  height: 160px;
+  border: 24px solid color-mix(in oklch, var(--kwela-blue) 6%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .company-card {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+  .company-card:hover {
+    transform: translateY(-3px);
   }
 }

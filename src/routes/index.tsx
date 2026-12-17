@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { createFileRoute, useHydrated } from "@tanstack/react-router";
 import shareImage from "@/assets/kwela-share.jpg.asset.json";
 import { AdvicePanel } from "@/components/kwela/AdvicePanel";
 import { CalculatorSection } from "@/components/kwela/Calculator";
@@ -27,6 +29,8 @@ import {
 import { QuestFooter } from "@/components/site/QuestFooter";
 import { QuestHeaderAndHero } from "@/components/site/QuestHeader";
 import {
+  availableInvestorTabs,
+  resolveInvestorTab,
   faqGroups,
   launchVideo,
   offer,
@@ -63,11 +67,14 @@ const videoJsonLd = {
 
 export const Route = createFileRoute("/")({
   // `?stage=closed|results|trading` previews another stage without editing the config.
-  validateSearch: (search: Record<string, unknown>): { stage?: Stage } => {
+  validateSearch: (search: Record<string, unknown>): { stage?: Stage; tab?: string } => {
     const value = search["stage"];
-    return typeof value === "string" && (STAGES as readonly string[]).includes(value)
-      ? { stage: value as Stage }
-      : {};
+    return {
+      ...(typeof value === "string" && (STAGES as readonly string[]).includes(value)
+        ? { stage: value as Stage }
+        : {}),
+      ...(typeof search["tab"] === "string" ? { tab: search["tab"] } : {}),
+    };
   },
   head: () => ({
     meta: [
@@ -97,22 +104,47 @@ function KwelaInvestorPage() {
   const search = Route.useSearch();
   const stage: Stage = search.stage ?? configuredStage;
 
-  const offerSections = (
-    <>
-      <AtAGlance />
-      <WhatIsKwela />
-      <CapitalCompanies />
-      <HowItWorks />
-      <Suitability />
-      <CalculatorSection />
-      <Protections />
-      <Risks />
-      <div className="mx-auto w-full max-w-[1200px] px-5 pb-14 md:px-8 md:pb-20">
-        <AdvicePanel id="advice" />
-      </div>
-      {stage === "open" ? <HowToApply /> : null}
-    </>
-  );
+  const navigate = Route.useNavigate();
+  const hydrated = useHydrated();
+  const activeTab = resolveInvestorTab(search.tab, stage);
+  const panels: Record<string, ReactNode> = {
+    overview: (
+      <>
+        <AtAGlance />
+        <WhatIsKwela />
+        {stage === "closed" || stage === "results" ? <ClosedNote /> : null}
+      </>
+    ),
+    companies: <CapitalCompanies />,
+    "how-it-works": (
+      <>
+        <HowItWorks />
+        <Suitability />
+      </>
+    ),
+    calculator: <CalculatorSection />,
+    risks: (
+      <>
+        <Protections />
+        <Risks />
+      </>
+    ),
+    "how-to-apply": <HowToApply />,
+    documents: <Documents />,
+    videos: activeTab === "videos" ? <Videos /> : null,
+    questions: <Faq />,
+    help: (
+      <>
+        <div className="mx-auto w-full max-w-[1200px] px-5 py-10 md:px-8">
+          <AdvicePanel id="advice" />
+        </div>
+        <Help />
+      </>
+    ),
+    news: <News />,
+    results: <Results />,
+    tokenholders: <Tokenholders />,
+  };
 
   return (
     <RequestDialogProvider>
@@ -120,16 +152,32 @@ function KwelaInvestorPage() {
         <QuestHeaderAndHero />
         <main>
           <OfferStrip stage={stage} />
-          <SectionNav stage={stage} />
-          {stage === "trading" ? <Tokenholders /> : null}
-          {stage === "results" || stage === "trading" ? <Results /> : null}
-          {stage === "closed" || stage === "results" ? <ClosedNote /> : null}
-          {offerSections}
-          <Documents />
-          <Videos />
-          <Faq />
-          <Help />
-          <News />
+          <Tabs
+            value={activeTab}
+            onValueChange={(tab) => {
+              void navigate({
+                to: "/",
+                search: (prev) => ({ ...prev, tab }),
+                hash: "",
+                resetScroll: false,
+              });
+            }}
+          >
+            <div data-testid={hydrated ? "investor-tabs-ready" : undefined}>
+              <SectionNav stage={stage} />
+            </div>
+            {availableInvestorTabs(stage).map((tab) => (
+              <TabsContent
+                key={tab.id}
+                value={tab.id}
+                forceMount
+                hidden={tab.id !== activeTab}
+                className="investor-panel mt-0 h-[70vh] min-h-[360px] overflow-y-auto overscroll-contain data-[state=inactive]:hidden"
+              >
+                {panels[tab.id]}
+              </TabsContent>
+            ))}
+          </Tabs>
           <ImportantInformation />
         </main>
         <QuestFooter />

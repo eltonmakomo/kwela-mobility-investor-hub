@@ -1,3 +1,4 @@
+import { TabLink } from "./TabLink";
 import { whatsappUsHref, type Stage } from "@/config/offer";
 
 /** Fixed at the bottom on phones. The page adds matching bottom padding so nothing is covered. */
@@ -10,7 +11,7 @@ export function MobileActionBar({ stage }: { stage: Stage }) {
       className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border bg-background shadow-soft md:hidden"
     >
       {stage === "open" ? (
-        <a
+        <TabLink
           href="#how-to-apply"
           className={`${cell} bg-primary text-primary-foreground`}
           onClick={() =>
@@ -18,11 +19,11 @@ export function MobileActionBar({ stage }: { stage: Stage }) {
           }
         >
           How to apply
-        </a>
+        </TabLink>
       ) : (
-        <a href="#help" className={`${cell} bg-primary text-primary-foreground`}>
+        <TabLink href="#help" className={`${cell} bg-primary text-primary-foreground`}>
           Help
-        </a>
+        </TabLink>
       )}
       <a
         href={whatsappUsHref()}
@@ -35,9 +36,9 @@ export function MobileActionBar({ stage }: { stage: Stage }) {
       >
         WhatsApp us
       </a>
-      <a href="#advice" className={`${cell} text-primary`}>
+      <TabLink href="#advice" className={`${cell} text-primary`}>
         Advice
-      </a>
+      </TabLink>
     </nav>
   );
 }

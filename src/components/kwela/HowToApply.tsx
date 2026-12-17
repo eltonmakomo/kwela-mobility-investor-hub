@@ -1,3 +1,4 @@
+import { TabLink } from "./TabLink";
 import { useState, type ReactNode } from "react";
 import { Check, Copy, Download, ShieldAlert } from "lucide-react";
 import {
@@ -91,9 +92,9 @@ export function HowToApply() {
             are up to date.
           </p>
           <p>
-            <a href="#advice" className={linkClass}>
+            <TabLink href="#advice" className={linkClass}>
               Not sure if Kwela Tokens suit you? Get advice first
-            </a>
+            </TabLink>
           </p>
         </Step>
 

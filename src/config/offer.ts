@@ -8,6 +8,38 @@ import subscribeGuide from "@/assets/kwela-how-to-subscribe-guide.jpg.asset.json
 export type Stage = "open" | "closed" | "results" | "trading";
 export const STAGES: readonly Stage[] = ["open", "closed", "results", "trading"];
 
+export const investorTabs: { id: string; label: string; stages?: Stage[] }[] = [
+  { id: "tokenholders", label: "For tokenholders", stages: ["trading"] },
+  { id: "results", label: "Results", stages: ["results", "trading"] },
+  { id: "overview", label: "Overview" },
+  { id: "companies", label: "Companies" },
+  { id: "how-it-works", label: "How it works" },
+  { id: "calculator", label: "Calculator" },
+  { id: "risks", label: "Risks" },
+  { id: "how-to-apply", label: "How to apply", stages: ["open"] },
+  { id: "documents", label: "Documents" },
+  { id: "videos", label: "Videos" },
+  { id: "questions", label: "Questions" },
+  { id: "help", label: "Help & advice" },
+  { id: "news", label: "News" },
+];
+
+export function availableInvestorTabs(stage: Stage) {
+  return investorTabs.filter((tab) => !tab.stages || tab.stages.includes(stage));
+}
+
+export function resolveInvestorTab(value: string | undefined, stage: Stage): string {
+  const target =
+    value === "offer" || value === "kwela" ? "overview" : value === "advice" ? "help" : value;
+  return target && availableInvestorTabs(stage).some((tab) => tab.id === target)
+    ? target
+    : stage === "trading"
+      ? "tokenholders"
+      : stage === "results"
+        ? "results"
+        : "overview";
+}
+
 /** Change this one line to move the page between stages. */
 export const stage: Stage = "open";
 

@@ -22,22 +22,22 @@ export function AtAGlance() {
         sentence="Eight facts to check before you read further."
       />
 
-      <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
-        <div className="bg-background p-6 md:p-8">
-          <p className="font-bold text-4xl text-primary md:text-5xl">12%</p>
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="rounded-2xl bg-linear-to-br from-primary to-kwela-navy p-6 text-background shadow-soft md:p-8">
+          <p className="font-bold text-4xl text-gold md:text-5xl">12%</p>
           <p className="mt-1 font-semibold">a year, fixed</p>
-          <p className="mt-3 border-l-4 border-gold pl-3 text-[0.95rem] text-kwela-navy">
+          <p className="mt-3 border-l-4 border-gold pl-3 text-[0.95rem] text-on-dark-muted">
             Your capital is at risk. You could lose some or all of your money.
           </p>
         </div>
-        <div className="bg-background p-6 md:p-8">
+        <div className="rounded-2xl border border-border bg-tint p-6 shadow-soft md:p-8">
           <p className="font-bold text-4xl text-primary md:text-5xl">US$50</p>
           <p className="mt-1 font-semibold">minimum for individuals</p>
           <p className="mt-3 text-[0.95rem] text-muted-foreground">
             US$1,000 for companies and institutions
           </p>
         </div>
-        <div className="bg-background p-6 md:p-8">
+        <div className="rounded-2xl border border-gold/40 bg-gold/10 p-6 shadow-soft md:p-8">
           <p className="font-bold text-4xl text-primary md:text-5xl">36 months</p>
           <p className="mt-1 font-semibold">until fully repaid</p>
           <p className="mt-3 text-[0.95rem] text-muted-foreground">
@@ -148,10 +148,10 @@ export function CapitalCompanies() {
         {capitalCompanies.map((company) => (
           <article
             key={company.name}
-            className="flex h-full flex-col rounded-2xl border border-border bg-tint p-6 md:p-8"
+            className="company-card flex h-full flex-col rounded-2xl border border-border p-6 md:p-8"
           >
             <div className="flex items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft">
                 {company.icon === "car" ? (
                   <CarFront className="h-6 w-6" aria-hidden="true" />
                 ) : (

@@ -1,3 +1,4 @@
+import { TabLink } from "./TabLink";
 import { useState, type ReactNode } from "react";
 import { Download, ExternalLink, FileText, Play } from "lucide-react";
 import thumb from "@/assets/launch-video-thumb.webp.asset.json";
@@ -86,9 +87,9 @@ function rows(): DocRow[] {
       name: "Press release, 11 December 2026",
       description: "launch announcement",
       action: (
-        <a href="#news" className={smallBtn}>
+        <TabLink href="#news" className={smallBtn}>
           Read on this page
-        </a>
+        </TabLink>
       ),
     },
     {
@@ -176,9 +177,9 @@ export function Documents() {
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ProspectusButton location="documents_feature" className={btnOnDark} />
-            <a href="#offer" className={btnGhostOnDark}>
+            <TabLink href="#offer" className={btnGhostOnDark}>
               Learn more
-            </a>
+            </TabLink>
           </div>
         </div>
       </div>
