@@ -96,7 +96,7 @@ export function OfferStrip({ stage }: { stage: Stage }) {
     <section aria-labelledby="kwela-title" className="investor-intro">
       <div className="status-band">
         <div className="mx-auto flex w-full max-w-[1200px] px-5 py-6 md:px-8">
-          <p className="status-pill inline-flex flex-col items-start gap-2.5 rounded-2xl sm:flex-row sm:items-center sm:gap-3 sm:rounded-full">
+          <p className="status-pill flex w-full flex-col items-start gap-2.5 rounded-2xl sm:flex-row sm:items-center sm:gap-3 sm:rounded-full">
             <span className="sr-only">Status: </span>
             <span className="inline-flex items-center gap-2.5">
               <span className="status-dot" aria-hidden="true" />
