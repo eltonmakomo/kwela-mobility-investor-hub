@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { availableInvestorTabs, resolveInvestorTab } from "@/config/offer";
 
 describe("Investor tabs", () => {
+  it("keeps the companies section removed for now", () => {
+    expect(availableInvestorTabs("open").some((tab) => tab.id === "companies")).toBe(false);
+    expect(resolveInvestorTab("companies", "open")).toBe("overview");
+  });
   it("opens the selected section in its matching tab", () => {
     for (const tab of availableInvestorTabs("open")) {
       expect(resolveInvestorTab(tab.id, "open")).toBe(tab.id);

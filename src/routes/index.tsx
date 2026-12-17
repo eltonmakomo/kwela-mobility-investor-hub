@@ -13,7 +13,6 @@ import { News } from "@/components/kwela/News";
 import { OfferStrip, SectionNav } from "@/components/kwela/OfferStrip";
 import {
   AtAGlance,
-  CapitalCompanies,
   HowItWorks,
   Suitability,
   WhatIsKwela,
@@ -115,7 +114,6 @@ function KwelaInvestorPage() {
         {stage === "closed" || stage === "results" ? <ClosedNote /> : null}
       </>
     ),
-    companies: <CapitalCompanies />,
     "how-it-works": (
       <>
         <HowItWorks />

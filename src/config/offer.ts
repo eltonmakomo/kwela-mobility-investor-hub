@@ -12,7 +12,6 @@ export const investorTabs: { id: string; label: string; stages?: Stage[] }[] = [
   { id: "tokenholders", label: "For tokenholders", stages: ["trading"] },
   { id: "results", label: "Results", stages: ["results", "trading"] },
   { id: "overview", label: "Overview" },
-  { id: "companies", label: "Companies" },
   { id: "how-it-works", label: "How it works" },
   { id: "calculator", label: "Calculator" },
   { id: "risks", label: "Risks" },
