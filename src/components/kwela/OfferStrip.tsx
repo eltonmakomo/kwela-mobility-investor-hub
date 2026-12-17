@@ -159,7 +159,7 @@ export function SectionNav({ stage }: { stage: Stage }) {
     <div className="investor-tab-shell">
       <TabsList
         aria-label="Investor information"
-        className="mx-auto grid h-auto w-full max-w-[1200px] grid-cols-2 gap-2 rounded-none bg-transparent px-5 py-4 sm:grid-cols-3 md:grid-cols-4 md:px-8 lg:grid-cols-6"
+        className="mx-auto flex h-auto w-full max-w-[1320px] flex-nowrap justify-start gap-2 overflow-x-auto rounded-none bg-transparent px-5 py-3 md:px-8"
       >
         {availableInvestorTabs(stage).map((item) => {
           const Icon = icons[item.id as keyof typeof icons] ?? FileText;
@@ -167,7 +167,7 @@ export function SectionNav({ stage }: { stage: Stage }) {
             <TabsTrigger
               key={item.id}
               value={item.id}
-              className="min-h-12 justify-start gap-2 rounded-xl border border-background/15 bg-background/5 px-3 py-2 text-background hover:bg-background/15 data-[state=active]:border-gold data-[state=active]:bg-gold data-[state=active]:text-kwela-navy data-[state=active]:shadow-none"
+              className="min-h-12 shrink-0 justify-start gap-1.5 rounded-xl border border-background/15 bg-background/5 px-3 py-2 text-xs text-background hover:bg-background/15 data-[state=active]:border-gold data-[state=active]:bg-gold data-[state=active]:text-kwela-navy data-[state=active]:shadow-none"
             >
               <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               {item.label}

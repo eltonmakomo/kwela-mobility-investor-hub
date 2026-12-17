@@ -16,8 +16,7 @@ export const investorTabs: { id: string; label: string; stages?: Stage[] }[] = [
   { id: "calculator", label: "Calculator" },
   { id: "risks", label: "Risks" },
   { id: "how-to-apply", label: "How to apply", stages: ["open"] },
-  { id: "documents", label: "Documents" },
-  { id: "videos", label: "Videos" },
+  { id: "documents", label: "Documents & Videos" },
   { id: "questions", label: "Questions" },
   { id: "help", label: "Help & advice" },
   { id: "news", label: "News" },
@@ -29,7 +28,13 @@ export function availableInvestorTabs(stage: Stage) {
 
 export function resolveInvestorTab(value: string | undefined, stage: Stage): string {
   const target =
-    value === "offer" || value === "kwela" ? "overview" : value === "advice" ? "help" : value;
+    value === "offer" || value === "kwela"
+      ? "overview"
+      : value === "advice"
+        ? "help"
+        : value === "videos"
+          ? "documents"
+          : value;
   return target && availableInvestorTabs(stage).some((tab) => tab.id === target)
     ? target
     : stage === "trading"

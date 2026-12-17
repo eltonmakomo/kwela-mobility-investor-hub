@@ -2,6 +2,14 @@ import { describe, expect, it } from "vitest";
 import { availableInvestorTabs, resolveInvestorTab } from "@/config/offer";
 
 describe("Investor tabs", () => {
+  it("combines documents and videos while keeping old video links working", () => {
+    expect(
+      availableInvestorTabs("open")
+        .filter((tab) => tab.id === "documents" || tab.id === "videos")
+        .map((tab) => tab.id),
+    ).toEqual(["documents"]);
+    expect(resolveInvestorTab("videos", "open")).toBe("documents");
+  });
   it("keeps the companies section removed for now", () => {
     expect(availableInvestorTabs("open").some((tab) => tab.id === "companies")).toBe(false);
     expect(resolveInvestorTab("companies", "open")).toBe("overview");
