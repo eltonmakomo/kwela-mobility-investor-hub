@@ -238,6 +238,61 @@ body {
     linear-gradient(135deg, var(--background), var(--tint));
 }
 
+/* The offer status note: a soft band with a single gold-ringed pill. */
+.status-band {
+  background: linear-gradient(90deg, var(--tint), var(--background) 55%, var(--tint));
+  border-bottom: 1px solid color-mix(in oklch, var(--gold) 45%, var(--border));
+}
+
+.status-pill {
+  border: 1px solid color-mix(in oklch, var(--gold) 55%, var(--border));
+  background: var(--background);
+  padding: 0.7rem 1.25rem;
+  box-shadow:
+    0 0 0 4px color-mix(in oklch, var(--gold) 12%, transparent),
+    var(--shadow-soft);
+}
+
+.status-divider {
+  width: 1px;
+  height: 1.05rem;
+  background: color-mix(in oklch, var(--kwela-navy) 22%, transparent);
+}
+
+.status-dot {
+  position: relative;
+  display: inline-block;
+  height: 0.6rem;
+  width: 0.6rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--gold) 28%, transparent);
+}
+
+@keyframes status-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--gold);
+    animation: status-pulse 2.6s ease-out infinite;
+  }
+}
+
 .investor-tab-shell {
   background: linear-gradient(120deg, var(--quest-blue), var(--kwela-navy));
   border-bottom: 3px solid var(--gold);

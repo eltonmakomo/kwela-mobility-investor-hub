@@ -90,17 +90,25 @@ function StageButtons({ stage }: { stage: Stage }) {
 
 export function OfferStrip({ stage }: { stage: Stage }) {
   const strip = stageStrip[stage];
+  const [lead, ...rest] = strip.status.split(" · ");
+  const detail = rest.join(" · ");
   return (
     <section aria-labelledby="kwela-title" className="investor-intro">
-      <div className="border-b border-border bg-tint">
-        <div className="mx-auto flex w-full max-w-[1200px] items-start gap-x-3 px-5 py-3 md:px-8">
-          <span
-            className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-gold ring-2 ring-kwela-navy/20"
-            aria-hidden="true"
-          />
-          <p className="font-semibold text-kwela-navy">
+      <div className="status-band">
+        <div className="mx-auto flex w-full max-w-[1200px] px-5 py-4 md:px-8">
+          <p className="status-pill inline-flex flex-col items-start gap-2.5 rounded-2xl sm:flex-row sm:items-center sm:gap-3 sm:rounded-full">
             <span className="sr-only">Status: </span>
-            {strip.status} {strip.tbc ? <Tbc>{strip.tbc}</Tbc> : null}
+            <span className="inline-flex items-center gap-2.5">
+              <span className="status-dot" aria-hidden="true" />
+              <span className="font-semibold text-kwela-navy">{lead}</span>
+            </span>
+            {detail ? (
+              <>
+                <span className="status-divider hidden sm:block" aria-hidden="true" />
+                <span className="text-kwela-navy/80">{detail}</span>
+              </>
+            ) : null}
+            {strip.tbc ? <Tbc>{strip.tbc}</Tbc> : null}
           </p>
         </div>
       </div>
