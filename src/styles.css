@@ -245,8 +245,6 @@ body {
 }
 
 .investor-panel {
-  scrollbar-color: var(--kwela-blue) var(--tint);
-  scrollbar-width: thin;
   background: var(--background);
 }
 

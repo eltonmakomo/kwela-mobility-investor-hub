@@ -169,7 +169,7 @@ function KwelaInvestorPage() {
                 value={tab.id}
                 forceMount
                 hidden={tab.id !== activeTab}
-                className="investor-panel mt-0 h-[70vh] min-h-[360px] overflow-y-auto overscroll-contain data-[state=inactive]:hidden"
+                className="investor-panel mt-0 data-[state=inactive]:hidden"
               >
                 {panels[tab.id]}
               </TabsContent>
