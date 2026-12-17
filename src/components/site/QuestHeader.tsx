@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import logo from "@/assets/quest-logo-white.webp.asset.json";
 import banner from "@/assets/quest-banner.webp.asset.json";
+import car from "@/assets/kwela-car-large.webp.asset.json";
 import { Flame } from "@/components/kwela/ui";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +37,6 @@ export function QuestHeaderAndHero() {
         alt=""
         width={1440}
         height={693}
-        fetchPriority="high"
         className="absolute inset-0 hidden h-full w-full lg:block"
       />
 
@@ -177,8 +177,8 @@ export function QuestHeaderAndHero() {
         ) : null}
       </header>
 
-      <div className="relative z-10 mx-auto flex min-h-[300px] w-full max-w-[1320px] items-center px-5 pb-14 pt-8 md:px-8 lg:min-h-[440px] lg:pb-20">
-        <div>
+      <div className="relative z-10 mx-auto grid min-h-[300px] w-full max-w-[1320px] items-center gap-8 px-5 pb-14 pt-8 md:grid-cols-2 md:px-8 lg:min-h-[440px] lg:gap-12 lg:pb-20">
+        <div className="min-w-0">
           <p className="inline-flex min-h-[39px] items-center gap-2 rounded-[23px] bg-background/20 px-4 py-1 text-sm text-background">
             <Flame />
             Investors
@@ -187,6 +187,14 @@ export function QuestHeaderAndHero() {
             Driven by <span className="text-quest-yellow">discipline</span> and growth
           </h1>
         </div>
+        <img
+          src={car.url}
+          alt="Kwela-branded vehicle at the programme launch"
+          width={1080}
+          height={720}
+          fetchPriority="high"
+          className="aspect-[3/2] w-full rounded-tr-[32px] rounded-br-[32px] object-cover"
+        />
       </div>
     </div>
   );
