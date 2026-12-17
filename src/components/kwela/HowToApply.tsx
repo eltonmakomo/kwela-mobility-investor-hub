@@ -205,7 +205,7 @@ export function HowToApply() {
           <AccordionTrigger className="min-h-14 text-lg font-semibold text-primary">
             Zimbabweans abroad
           </AccordionTrigger>
-          <AccordionContent className="max-w-[46rem] text-base">
+          <AccordionContent className="text-base">
             You can apply once you pass the identity checks, as long as you follow Zimbabwe's
             exchange control rules and the laws of the country where you live. Payments from abroad
             go through the intermediary bank above, and your bank may charge fees. If tax for
@@ -216,7 +216,7 @@ export function HowToApply() {
           <AccordionTrigger className="min-h-14 text-lg font-semibold text-primary">
             Companies, funds and institutions
           </AccordionTrigger>
-          <AccordionContent className="max-w-[46rem] text-base">
+          <AccordionContent className="text-base">
             <p>
               Apply in the Corporate and Institutional Pool, from US$1,000. You will also need your
               certificate of incorporation and constitution, a board resolution naming who may sign,

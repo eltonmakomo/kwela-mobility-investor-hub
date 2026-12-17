@@ -152,7 +152,7 @@ export function SectionIntro({
   className?: string;
 }) {
   return (
-    <header className={cn("mb-8 max-w-[46rem] md:mb-12", className)}>
+    <header className={cn("mb-8 md:mb-12", className)}>
       <p
         className={cn(
           "mb-4 inline-flex min-h-9 items-center gap-2 rounded-full px-4 py-1 text-sm font-medium",

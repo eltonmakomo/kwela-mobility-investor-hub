@@ -52,12 +52,12 @@ export function AtAGlance() {
             <dt className="text-sm font-semibold uppercase tracking-wider text-kwela-blue">
               {fact.label}
             </dt>
-            <dd className="mt-1.5 max-w-[34rem]">{fact.text}</dd>
+            <dd className="mt-1.5 ">{fact.text}</dd>
           </div>
         ))}
       </dl>
 
-      <p className="mt-6 max-w-[46rem] text-[0.95rem] text-muted-foreground">
+      <p className="mt-6 text-[0.95rem] text-muted-foreground">
         Figures are from the Prospectus dated {offer.prospectusDate ?? <Tbc>date</Tbc>}. If anything
         on this page differs from the Prospectus, the Prospectus applies.
       </p>
@@ -75,7 +75,7 @@ export function WhatIsKwela() {
             heading="What is Kwela?"
             sentence="A Drive-to-Own programme for drivers, paid for by investors."
           />
-          <div className="max-w-[40rem] space-y-5">
+          <div className="space-y-5">
             {kwelaParagraphs.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}

@@ -136,7 +136,7 @@ export function Help() {
         </p>
       )}
 
-      <p className="mt-8 max-w-[46rem]">
+      <p className="mt-8 ">
         Free sessions in Harare, Bulawayo, online and for Zimbabweans abroad, so you understand what
         you are buying before you invest.{" "}
         {offer.sessionDetails ?? <Tbc>Dates, times and registration link</Tbc>}

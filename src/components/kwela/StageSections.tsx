@@ -11,7 +11,7 @@ export function ClosedNote() {
         heading="What happens next"
         sentence="The Offer closed at 16:00 on Friday 8 January 2027, and applications are no longer accepted."
       />
-      <ul className="max-w-[46rem] list-disc space-y-3 pl-6">
+      <ul className="list-disc space-y-3 pl-6">
         <li>Corpserve Registrars checks each application against cleared money.</li>
         <li>
           Corpserve Nominees credits the Tokens to your investor account and you receive a holding
@@ -89,7 +89,7 @@ export function ImportantInformation() {
   return (
     <section aria-labelledby="important-title" className="border-t border-border bg-tint py-12">
       <div className="mx-auto w-full max-w-[1200px] px-5 md:px-8">
-        <div className="max-w-[52rem]">
+        <div className="">
           <h2 id="important-title" className="text-lg font-semibold text-primary">
             Important information
           </h2>

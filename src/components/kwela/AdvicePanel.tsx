@@ -27,7 +27,7 @@ export function AdvicePanel({ id }: { id?: string }) {
           <h3 id={id ? `${id}-title` : undefined} className="text-2xl font-semibold text-primary">
             Not sure if Kwela Tokens suit you?
           </h3>
-          <p className="mt-4 max-w-[36rem]">
+          <p className="mt-4 ">
             Speak to a licensed investment adviser before you invest. InvestIQ Oak Wealth, a
             SECZim-licensed stockbroker and Zimbabwe Stock Exchange member firm, can explain the
             Offer, check whether it fits your plans and help you apply. InvestIQ is the Issuer

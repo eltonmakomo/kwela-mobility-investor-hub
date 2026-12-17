@@ -171,7 +171,7 @@ export function Documents() {
             Featured document
           </p>
           <h3 className="mt-2 font-bold text-2xl tracking-wide">Prospectus (full)</h3>
-          <p className="mt-3 max-w-[36rem] text-on-dark-muted">
+          <p className="mt-3 text-on-dark-muted">
             Legal offer document for the programme and Phase 1. Read the whole Prospectus,
             especially the key risks in Section {offer.riskSection}, before you invest.
           </p>
@@ -202,7 +202,7 @@ export function Documents() {
       </ul>
 
       <div className="mt-10 rounded-2xl bg-tint p-6 md:p-8">
-        <p className="max-w-[46rem]">
+        <p className="">
           <strong className="text-primary">View at our offices</strong>, Monday to Friday during
           business hours while the Offer is open: Quest, 6 Rochester Crescent, Alexandra Park, and
           InvestIQ, 123 Borrowdale Road, Gunhill. Available: Quest's constitutional documents,

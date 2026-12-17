@@ -31,7 +31,7 @@ export function Faq() {
                   <AccordionTrigger className="min-h-14 gap-4 text-base font-semibold text-foreground md:text-lg">
                     {item.q}
                   </AccordionTrigger>
-                  <AccordionContent className="max-w-[42rem] text-base">{item.a}</AccordionContent>
+                  <AccordionContent className="text-base">{item.a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

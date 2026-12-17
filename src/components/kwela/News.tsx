@@ -69,8 +69,8 @@ export function News() {
         <h3 className="mt-2 text-2xl font-semibold text-primary">
           Quest launches Kwela Mobility Tokens from US$50
         </h3>
-        <p className="mt-4 max-w-[46rem]">{launchStory[0]}</p>
-        <details className="mt-3 max-w-[46rem]">
+        <p className="mt-4 ">{launchStory[0]}</p>
+        <details className="mt-3 ">
           <summary className={`${linkClass} flex min-h-11 cursor-pointer items-center`}>
             Read the full story
           </summary>
