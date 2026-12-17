@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import kwelaLogo from "@/assets/kwela-logo.webp.asset.json";
 import { availableInvestorTabs, offer, stageStrip, type Stage } from "@/config/offer";
-import { btnOutline, btnPrimary, linkClass, Tbc } from "./ui";
+import { btnGhostOnDark, btnOnDark, btnOutline, Tbc } from "./ui";
 
 export function ProspectusButton({
   location,
@@ -48,40 +48,40 @@ function StageButtons({ stage }: { stage: Stage }) {
       <>
         <TabLink
           href="#how-to-apply"
-          className={btnPrimary}
+          className={btnOnDark}
           onClick={() =>
             window.__lovableEvents?.track?.("project.apply_clicked", { location: "offer_strip" })
           }
         >
           How to apply
         </TabLink>
-        <ProspectusButton location="offer_strip" />
+        <ProspectusButton location="offer_strip" className={btnGhostOnDark} />
       </>
     );
   if (stage === "closed")
     return (
       <>
-        <TabLink href="#help" className={btnPrimary}>
+        <TabLink href="#help" className={btnOnDark}>
           Contact your broker
         </TabLink>
-        <TabLink href="#questions" className={btnOutline}>
+        <TabLink href="#questions" className={btnGhostOnDark}>
           Questions
         </TabLink>
       </>
     );
   if (stage === "results")
     return (
-      <TabLink href="#results" className={btnPrimary}>
+      <TabLink href="#results" className={btnOnDark}>
         Read the allotment announcement
       </TabLink>
     );
   return (
     <>
-      <a href={offer.links.finsec} target="_blank" rel="noreferrer" className={btnPrimary}>
+      <a href={offer.links.finsec} target="_blank" rel="noreferrer" className={btnOnDark}>
         View on FINSEC
         <ExternalLink className="h-4 w-4" aria-hidden="true" />
       </a>
-      <TabLink href="#help" className={btnOutline}>
+      <TabLink href="#help" className={btnGhostOnDark}>
         Tokenholder help
       </TabLink>
     </>
@@ -113,35 +113,47 @@ export function OfferStrip({ stage }: { stage: Stage }) {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
-        <div className="max-w-[46rem]">
-          <img
-            src={kwelaLogo.url}
-            alt="Kwela. Ride. Connect. Go."
-            width={300}
-            height={220}
-            className="mb-6 h-16 w-auto rounded-xl bg-background p-2 shadow-soft md:absolute md:right-10 md:top-16 md:h-32 md:p-4"
-          />
-          <h2
-            id="kwela-title"
-            className="max-w-[22ch] font-bold text-3xl leading-tight tracking-wide text-primary md:text-[2.5rem]"
-          >
-            Kwela Mobility Tokens
-          </h2>
-          <p className="mt-4 max-w-[36rem] text-lg md:text-xl">
-            Lend to Quest's Drive-to-Own programme from US$50. Fixed interest of 12% a year, paid
-            every quarter in US dollars.
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <StageButtons stage={stage} />
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
+        <div className="kwela-intro-card rounded-3xl border border-primary/15 p-6 sm:p-8 md:p-12">
+          <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-12">
+            <div className="min-w-0">
+              <span className="mb-6 block h-1 w-16 rounded-full bg-gold" aria-hidden="true" />
+              <h2
+                id="kwela-title"
+                className="font-bold text-3xl leading-tight tracking-wide text-background md:text-[2.5rem]"
+              >
+                Kwela Mobility Tokens
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-on-dark-muted md:text-xl">
+                Lend to Quest's Drive-to-Own programme from US$50. Fixed interest of 12% a year,
+                paid every quarter in US dollars.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <StageButtons stage={stage} />
+              </div>
+            </div>
+            <div className="flex justify-start lg:justify-center">
+              <div className="rounded-3xl border border-gold/40 bg-background p-5 shadow-soft lg:p-7">
+                <img
+                  src={kwelaLogo.url}
+                  alt="Kwela. Ride. Connect. Go."
+                  width={300}
+                  height={220}
+                  className="h-auto w-28 object-contain lg:w-40"
+                />
+              </div>
+            </div>
           </div>
+          <p className="mt-8 border-t border-background/20 pt-6 text-[0.95rem] leading-relaxed text-on-dark-muted">
+            Your capital is at risk; read the Prospectus before you invest.{" "}
+            <TabLink
+              href="#risks"
+              className="font-medium text-gold underline underline-offset-4 hover:text-background"
+            >
+              Read the key risks
+            </TabLink>
+          </p>
         </div>
-        <p className="mt-8 max-w-[46rem] border-l-4 border-gold pl-4 text-[0.95rem] text-muted-foreground">
-          Your capital is at risk; read the Prospectus before you invest.{" "}
-          <TabLink href="#risks" className={linkClass}>
-            Read the key risks
-          </TabLink>
-        </p>
       </div>
     </section>
   );

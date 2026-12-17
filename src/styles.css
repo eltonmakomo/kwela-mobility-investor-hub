@@ -238,6 +238,17 @@ body {
     linear-gradient(135deg, var(--background), var(--tint));
 }
 
+.kwela-intro-card {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in oklch, var(--kwela-blue) 45%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(125deg, var(--quest-blue), var(--kwela-navy));
+  box-shadow: 0 16px 40px -24px color-mix(in oklch, var(--kwela-navy) 55%, transparent);
+}
+
 /* The offer status note: a soft band with a single gold-ringed pill. */
 .status-band {
   background: linear-gradient(90deg, var(--tint), var(--background) 55%, var(--tint));
