@@ -124,7 +124,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "py-14 md:py-20",
+        "py-16 md:py-24",
         tint && "bg-tint",
         dark && "bg-kwela-navy text-background",
         className,

@@ -87,7 +87,7 @@ export function Tokenholders() {
 
 export function ImportantInformation() {
   return (
-    <section aria-labelledby="important-title" className="border-t border-border bg-tint py-12">
+    <section aria-labelledby="important-title" className="border-t border-border bg-tint py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1200px] px-5 md:px-8">
         <div className="">
           <h2 id="important-title" className="text-lg font-semibold text-primary">

@@ -132,7 +132,7 @@ function KwelaInvestorPage() {
     questions: <Faq />,
     help: (
       <>
-        <div className="mx-auto w-full max-w-[1200px] px-5 py-10 md:px-8">
+        <div className="mx-auto w-full max-w-[1200px] px-5 py-16 md:px-8 md:py-24">
           <AdvicePanel id="advice" />
         </div>
         <Help />

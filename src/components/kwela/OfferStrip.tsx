@@ -95,7 +95,7 @@ export function OfferStrip({ stage }: { stage: Stage }) {
   return (
     <section aria-labelledby="kwela-title" className="investor-intro">
       <div className="status-band">
-        <div className="mx-auto flex w-full max-w-[1200px] px-5 py-4 md:px-8">
+        <div className="mx-auto flex w-full max-w-[1200px] px-5 py-6 md:px-8">
           <p className="status-pill inline-flex flex-col items-start gap-2.5 rounded-2xl sm:flex-row sm:items-center sm:gap-3 sm:rounded-full">
             <span className="sr-only">Status: </span>
             <span className="inline-flex items-center gap-2.5">
@@ -113,14 +113,14 @@ export function OfferStrip({ stage }: { stage: Stage }) {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1200px] px-5 py-8 md:px-8 md:py-10">
+      <div className="relative mx-auto w-full max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
         <div className="max-w-[46rem]">
           <img
             src={kwelaLogo.url}
             alt="Kwela. Ride. Connect. Go."
             width={300}
             height={220}
-            className="mb-4 h-16 w-auto rounded-xl bg-background p-2 shadow-soft md:absolute md:right-10 md:top-12 md:h-32 md:p-4"
+            className="mb-6 h-16 w-auto rounded-xl bg-background p-2 shadow-soft md:absolute md:right-10 md:top-16 md:h-32 md:p-4"
           />
           <h2
             id="kwela-title"
@@ -167,7 +167,7 @@ export function SectionNav({ stage }: { stage: Stage }) {
     <div className="investor-tab-shell">
       <TabsList
         aria-label="Investor information"
-        className="mx-auto flex h-auto w-full max-w-[1320px] flex-nowrap justify-start gap-2 overflow-x-auto rounded-none bg-transparent px-5 py-3 md:px-8"
+        className="mx-auto flex h-auto w-full max-w-[1320px] flex-nowrap justify-start gap-2 overflow-x-auto rounded-none bg-transparent px-5 py-5 md:px-8"
       >
         {availableInvestorTabs(stage).map((item) => {
           const Icon = icons[item.id as keyof typeof icons] ?? FileText;
