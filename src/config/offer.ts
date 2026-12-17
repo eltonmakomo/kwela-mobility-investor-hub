@@ -124,6 +124,39 @@ export const kwelaParagraphs = [
   "'Tokenised' means your holding is recorded digitally on FINSEC's regulated token register instead of on paper. No cryptocurrency is used at any stage: you pay in, and are paid, through your own bank or mobile-money account.",
 ];
 
+export const capitalCompanies = [
+  {
+    name: "Quest Financial Services (Private) Limited",
+    role: "Issuer and borrower",
+    icon: "landmark",
+    paragraphs: [
+      "Quest is the company raising the capital and issuing the Tokens. It is a credit-only microfinance institution licensed by the Reserve Bank of Zimbabwe.",
+      "Established in 2010, Quest provides financial solutions to underserved individuals and businesses in Zimbabwe. Kwela is its expansion into productive asset finance, helping qualifying customers acquire income-generating vehicles and progress towards ownership.",
+    ],
+    facts: [
+      { label: "Established", value: "2010" },
+      { label: "Team", value: "64 people" },
+      { label: "Gross loan book at May 2026", value: "US$5.2 million" },
+      { label: "Shareholders' equity at May 2026", value: "US$2.9 million" },
+    ],
+    source: "Prospectus, Section 11",
+  },
+  {
+    name: "NatWest Cargo",
+    role: "Vehicle title holder",
+    icon: "car",
+    paragraphs: [
+      "NatWest Cargo is a wholly owned subsidiary of Quest. It holds registered title to the vehicles financed under the programme on Quest's behalf.",
+      "The Offer does not make a separate loan to NatWest Cargo. Quest issues the Tokens, leases the vehicles to drivers and remains fully liable to tokenholders.",
+    ],
+    facts: [
+      { label: "Ownership", value: "Wholly owned by Quest" },
+      { label: "Programme role", value: "Holds registered title to the vehicles" },
+    ],
+    source: "Prospectus, Sections 2 and 3",
+  },
+];
+
 export const phases = [
   { name: "Phase 1", amount: "US$300,000", when: "Now", current: true },
   { name: "Phase 2", amount: "US$500,000", when: "Expected 2027", current: false },

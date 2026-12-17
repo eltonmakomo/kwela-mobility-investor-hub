@@ -1,6 +1,7 @@
-import { Check, X } from "lucide-react";
+import { CarFront, Check, Landmark, X } from "lucide-react";
 import carPhoto from "@/assets/kwela-car-large.webp.asset.json";
 import {
+  capitalCompanies,
   keyFacts,
   kwelaParagraphs,
   moneySteps,
@@ -130,6 +131,56 @@ export function WhatIsKwela() {
             </li>
           ))}
         </ol>
+      </div>
+    </Section>
+  );
+}
+
+export function CapitalCompanies() {
+  return (
+    <Section id="companies">
+      <SectionIntro
+        label="The companies"
+        heading="Companies we are raising capital for"
+        sentence="The Offer raises capital for Quest, whose wholly owned subsidiary holds title to the financed vehicles."
+      />
+      <div className="grid gap-6 lg:grid-cols-2">
+        {capitalCompanies.map((company) => (
+          <article
+            key={company.name}
+            className="flex h-full flex-col rounded-2xl border border-border bg-tint p-6 md:p-8"
+          >
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+                {company.icon === "car" ? (
+                  <CarFront className="h-6 w-6" aria-hidden="true" />
+                ) : (
+                  <Landmark className="h-6 w-6" aria-hidden="true" />
+                )}
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold uppercase tracking-wider text-kwela-blue">
+                  {company.role}
+                </p>
+                <h3 className="mt-1 font-bold text-xl leading-snug text-primary">{company.name}</h3>
+              </div>
+            </div>
+            <div className="mt-5 space-y-4">
+              {company.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 30)}>{paragraph}</p>
+              ))}
+            </div>
+            <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+              {company.facts.map((fact) => (
+                <div key={fact.label} className="rounded-xl bg-background p-4">
+                  <dt className="text-sm text-muted-foreground">{fact.label}</dt>
+                  <dd className="mt-1 font-semibold text-kwela-navy">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-auto pt-6 text-sm text-muted-foreground">Source: {company.source}</p>
+          </article>
+        ))}
       </div>
     </Section>
   );

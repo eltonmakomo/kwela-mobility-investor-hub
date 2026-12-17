@@ -9,7 +9,13 @@ import { HowToApply } from "@/components/kwela/HowToApply";
 import { MobileActionBar } from "@/components/kwela/MobileActionBar";
 import { News } from "@/components/kwela/News";
 import { OfferStrip, SectionNav } from "@/components/kwela/OfferStrip";
-import { AtAGlance, HowItWorks, Suitability, WhatIsKwela } from "@/components/kwela/Overview";
+import {
+  AtAGlance,
+  CapitalCompanies,
+  HowItWorks,
+  Suitability,
+  WhatIsKwela,
+} from "@/components/kwela/Overview";
 import { Protections, Risks } from "@/components/kwela/Protection";
 import { RequestDialogProvider } from "@/components/kwela/RequestDialog";
 import {
@@ -95,6 +101,7 @@ function KwelaInvestorPage() {
     <>
       <AtAGlance />
       <WhatIsKwela />
+      <CapitalCompanies />
       <HowItWorks />
       <Suitability />
       <CalculatorSection />

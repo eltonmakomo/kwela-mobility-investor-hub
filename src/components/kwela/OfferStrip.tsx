@@ -87,8 +87,8 @@ export function OfferStrip({ stage }: { stage: Stage }) {
         </div>
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-5 py-10 md:px-8 md:py-14 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
+      <div className="mx-auto w-full max-w-[1200px] px-5 py-10 md:px-8 md:py-14">
+        <div className="max-w-[46rem]">
           <img
             src={kwelaLogo.url}
             alt="Kwela. Ride. Connect. Go."
@@ -110,21 +110,12 @@ export function OfferStrip({ stage }: { stage: Stage }) {
             <StageButtons stage={stage} />
           </div>
         </div>
-
-        <aside
-          aria-label="Risk warning"
-          className="self-start rounded-2xl border border-border border-l-4 border-l-gold bg-tint p-6 lg:col-span-5"
-        >
-          <p className="font-semibold text-kwela-navy">Your capital is at risk.</p>
-          <p className="mt-2">
-            Kwela Tokens are not a bank deposit and not a cryptocurrency, and apart from Quest's
-            guarantee of interest they are not guaranteed. You may not be able to sell them before
-            they are repaid.
-          </p>
-          <a href="#risks" className={`${linkClass} mt-3 inline-block`}>
-            Read the two-minute risk summary
+        <p className="mt-8 max-w-[46rem] border-l-4 border-gold pl-4 text-[0.95rem] text-muted-foreground">
+          Your capital is at risk; read the Prospectus before you invest.{" "}
+          <a href="#risks" className={linkClass}>
+            Read the key risks
           </a>
-        </aside>
+        </p>
       </div>
     </section>
   );
@@ -134,6 +125,7 @@ const navItems: { label: string; href: string; stages?: Stage[] }[] = [
   { label: "For tokenholders", href: "#tokenholders", stages: ["trading"] },
   { label: "Results", href: "#results", stages: ["results", "trading"] },
   { label: "Overview", href: "#offer" },
+  { label: "Companies", href: "#companies" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Risks", href: "#risks" },
   { label: "How to apply", href: "#how-to-apply", stages: ["open"] },
