@@ -30,6 +30,18 @@
  */
 
 @theme inline {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Integral CF", "Poppins", ui-sans-serif, sans-serif;
+  --shadow-soft: var(--shadow-soft);
+  --color-kwela-navy: var(--kwela-navy);
+  --color-kwela-blue: var(--kwela-blue);
+  --color-kwela-sky: var(--kwela-sky);
+  --color-gold: var(--gold);
+  --color-tint: var(--tint);
+  --color-quest-blue: var(--quest-blue);
+  --color-quest-yellow: var(--quest-yellow);
+  --color-on-dark-muted: var(--on-dark-muted);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -74,25 +86,25 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --background: oklch(1.000 0.000 89.9);
+  --foreground: oklch(0.257 0.043 269.8);
+  --card: oklch(1.000 0.000 89.9);
+  --card-foreground: oklch(0.257 0.043 269.8);
+  --popover: oklch(1.000 0.000 89.9);
+  --popover-foreground: oklch(0.257 0.043 269.8);
+  --primary: oklch(0.374 0.154 273.4);
+  --primary-foreground: oklch(1.000 0.000 89.9);
+  --secondary: oklch(0.962 0.011 274.9);
+  --secondary-foreground: oklch(0.374 0.154 273.4);
+  --muted: oklch(0.962 0.011 274.9);
+  --muted-foreground: oklch(0.496 0.038 273.5);
+  --accent: oklch(0.807 0.166 81.8);
+  --accent-foreground: oklch(0.289 0.080 258.9);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.911 0.018 272.3);
+  --input: oklch(0.853 0.026 273.5);
+  --ring: oklch(0.557 0.140 247.1);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -106,6 +118,15 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --kwela-navy: oklch(0.289 0.080 258.9);
+  --kwela-blue: oklch(0.557 0.140 247.1);
+  --kwela-sky: oklch(0.638 0.149 243.6);
+  --gold: oklch(0.807 0.166 81.8);
+  --tint: oklch(0.962 0.011 274.9);
+  --quest-blue: oklch(0.378 0.156 274.7);
+  --quest-yellow: oklch(0.852 0.177 99.4);
+  --on-dark-muted: oklch(0.865 0.034 263.6);
+  --shadow-soft: 0 1px 2px oklch(0.2 0.05 265 / 0.04), 0 8px 24px -12px oklch(0.2 0.05 265 / 0.12);
 }
 
 .dark {
@@ -152,5 +173,55 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+@font-face {
+  font-family: "Integral CF";
+  src: url("/__l5e/assets-v1/92164dc6-ae9d-4efc-a322-171964faf04a/IntegralCF-DemiBold.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@utility reveal-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+@utility reveal-shown {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

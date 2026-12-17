@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Kwela investor page
+- All figures, dates, links, copy lists and the Offer `stage` live in `src/config/offer.ts`; components never hard-code them. Why: one place to edit, and the stage switch reorders the page.
+- A `null` value in that config renders a visible "To be confirmed" / "Coming soon" tag, never a dead link. Why: the brief forbids invented facts.
+- `src/components/site/*` reproduces Quest's existing header, banner and footer; Kwela content lives in `src/components/kwela/*` as self-contained semantic sections. Why: the page will be ported into Quest's WordPress theme.
+- Calculator maths is plain TypeScript in `src/lib/calculator.ts` (no library), covered by `src/test/calculator.test.ts`.

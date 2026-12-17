@@ -1,23 +1,133 @@
 import { createFileRoute } from "@tanstack/react-router";
+import shareImage from "@/assets/kwela-share.jpg.asset.json";
+import { AdvicePanel } from "@/components/kwela/AdvicePanel";
+import { CalculatorSection } from "@/components/kwela/Calculator";
+import { Documents, Videos } from "@/components/kwela/Documents";
+import { Faq } from "@/components/kwela/Faq";
+import { Help } from "@/components/kwela/Help";
+import { HowToApply } from "@/components/kwela/HowToApply";
+import { MobileActionBar } from "@/components/kwela/MobileActionBar";
+import { News } from "@/components/kwela/News";
+import { OfferStrip, SectionNav } from "@/components/kwela/OfferStrip";
+import { AtAGlance, HowItWorks, Suitability, WhatIsKwela } from "@/components/kwela/Overview";
+import { Protections, Risks } from "@/components/kwela/Protection";
+import { RequestDialogProvider } from "@/components/kwela/RequestDialog";
+import {
+  ClosedNote,
+  ImportantInformation,
+  Results,
+  Tokenholders,
+} from "@/components/kwela/StageSections";
+import { QuestFooter } from "@/components/site/QuestFooter";
+import { QuestHeaderAndHero } from "@/components/site/QuestHeader";
+import {
+  faqGroups,
+  launchVideo,
+  offer,
+  stage as configuredStage,
+  STAGES,
+  type Stage,
+} from "@/config/offer";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Kwela Mobility Tokens | Quest Financial Services";
+const DESCRIPTION =
+  "Lend to Quest's Drive-to-Own programme from US$50. Fixed 12% a year, paid quarterly in US dollars. Capital at risk: read the Prospectus before you invest.";
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqGroups.flatMap((g) =>
+    g.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  ),
+};
+
+const videoJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: launchVideo.title,
+  description: `${launchVideo.description}. Capital at risk. Read the Prospectus before you invest.`,
+  thumbnailUrl: `https://i.ytimg.com/vi/${launchVideo.youtubeId}/maxresdefault.jpg`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${launchVideo.youtubeId}`,
+  ...(launchVideo.uploadDate ? { uploadDate: launchVideo.uploadDate } : {}),
+};
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  // `?stage=closed|results|trading` previews another stage without editing the config.
+  validateSearch: (search: Record<string, unknown>): { stage?: Stage } => {
+    const value = search["stage"];
+    return typeof value === "string" && (STAGES as readonly string[]).includes(value)
+      ? { stage: value as Stage }
+      : {};
+  },
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      // The 1200×630 share image needs the page's final address, set as `siteUrl` in the config.
+      ...(offer.siteUrl
+        ? [
+            { property: "og:image", content: `${offer.siteUrl}${shareImage.url}` },
+            { name: "twitter:image", content: `${offer.siteUrl}${shareImage.url}` },
+          ]
+        : []),
+    ],
+    scripts: [
+      { type: "application/ld+json", children: JSON.stringify(faqJsonLd) },
+      { type: "application/ld+json", children: JSON.stringify(videoJsonLd) },
+    ],
+  }),
+  component: KwelaInvestorPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function KwelaInvestorPage() {
+  const search = Route.useSearch();
+  const stage: Stage = search.stage ?? configuredStage;
+
+  const offerSections = (
+    <>
+      <AtAGlance />
+      <WhatIsKwela />
+      <HowItWorks />
+      <Suitability />
+      <CalculatorSection />
+      <Protections />
+      <Risks />
+      <div className="mx-auto w-full max-w-[1200px] px-5 pb-14 md:px-8 md:pb-20">
+        <AdvicePanel id="advice" />
+      </div>
+      {stage === "open" ? <HowToApply /> : null}
+    </>
+  );
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <RequestDialogProvider>
+      <div className="pb-14 md:pb-0">
+        <QuestHeaderAndHero />
+        <main>
+          <OfferStrip stage={stage} />
+          <SectionNav stage={stage} />
+          {stage === "trading" ? <Tokenholders /> : null}
+          {stage === "results" || stage === "trading" ? <Results /> : null}
+          {stage === "closed" || stage === "results" ? <ClosedNote /> : null}
+          {offerSections}
+          <Documents />
+          <Videos />
+          <Faq />
+          <Help />
+          <News />
+          <ImportantInformation />
+        </main>
+        <QuestFooter />
+      </div>
+      <MobileActionBar stage={stage} />
+    </RequestDialogProvider>
   );
 }
